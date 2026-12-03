@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>As minhas turmas | ClassPlan</title>
+    <link rel="stylesheet" href="turmas.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <a href="home.html" class="logo">Class<span>Plan</span></a>
+        <a href="home.html" class="back-link">← Voltar ao início</a>
+    </header>
+
+    <main class="container">
+
+        <section class="page-heading">
+            <p class="eyebrow">GESTÃO ESCOLAR</p>
+            <h1>As minhas turmas</h1>
+            <p>Seleciona um ano de escolaridade e escolhe a turma que pretendes consultar.</p>
+        </section>
+
+        <div id="years-container"></div>
+
+        <p class="total" id="total-classes"></p>
+
+    </main>
+
+    <!-- Janela que aparece quando clicas numa turma -->
+    <div class="modal" id="class-modal">
+        <div class="modal-content">
+            <button class="close-button" id="close-modal">×</button>
+            <p class="eyebrow">TURMA SELECIONADA</p>
+            <h2 id="selected-class"></h2>
+            <p>O que pretendes fazer?</p>
+
+            <button class="action-button" id="view-plan">
+                Consultar planta da sala
+            </button>
+
+            <button class="secondary-button" id="suggest">
+                Sugerir alteração
+            </button>
+        </div>
+    </div>
+
+    <script src="turmas.js"></script>
+</body>
+</html>

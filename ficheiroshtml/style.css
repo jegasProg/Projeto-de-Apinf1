@@ -1,19 +1,385 @@
-body {
-    background-color: rgb(66, 167, 201);
-    font-family: Arial, sans-serif;
+
+/* RESET */
+* {
     margin: 0;
-
+    padding: 0;
+    box-sizing: border-box;
 }
 
-.cartao-turma {
-    background-color: white;
-    padding: 20px;
-    margin-bottom: 15px;
+body {
+    font-family: 'Inter', sans-serif;
+    background: #f3f5f9;
+    color: #17243b;
+}
+
+/* ESTRUTURA PRINCIPAL */
+
+.login-container {
+    display: flex;
+    min-height: 100vh;
+    width: 100%;
+}
+
+/* PAINEL ESQUERDO */
+
+.brand-panel {
+    width: 52%;
+    background: #102747;
+    color: white;
+    padding: 45px 65px;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.brand-panel::before {
+    content: "";
+    position: absolute;
+    width: 500px;
+    height: 500px;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 50%;
+    right: -200px;
+    bottom: -180px;
+}
+
+.brand-panel::after {
+    content: "";
+    position: absolute;
+    width: 350px;
+    height: 350px;
+    border: 1px solid rgba(255,255,255,0.07);
+    border-radius: 50%;
+    right: -120px;
+    bottom: -100px;
+}
+
+.brand {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 23px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    z-index: 1;
+}
+
+.brand-icon {
+    width: 39px;
+    height: 39px;
+    background: #ffffff;
+    color: #102747;
     border-radius: 10px;
-    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 14px;
+    font-weight: 800;
 }
 
-.cartao-turma h3 {
-    color: #1e293b;
-    margin-top: 0;
+.brand-content {
+    max-width: 520px;
+    z-index: 1;
+}
+
+.eyebrow {
+    color: #91b5e5;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 2px;
+}
+
+.brand-content h1 {
+    font-size: clamp(36px, 4vw, 53px);
+    line-height: 1.17;
+    letter-spacing: -2px;
+    margin: 24px 0;
+}
+
+.brand-content h1 span {
+    color: #79a9e8;
+}
+
+.brand-content p {
+    color: #c1ccdc;
+    font-size: 15px;
+    line-height: 1.8;
+    max-width: 450px;
+}
+
+.feature-list {
+    margin-top: 40px;
+    display: flex;
+    flex-direction: column;
+    gap: 19px;
+}
+
+.feature {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    font-size: 14px;
+    color: #e2e8f1;
+}
+
+.feature-check {
+    width: 22px;
+    height: 22px;
+    background: rgba(121,169,232,0.16);
+    color: #91b5e5;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+}
+
+.brand-footer {
+    color: #8c9db4;
+    font-size: 11px;
+    z-index: 1;
+}
+
+/* PAINEL DIREITO */
+
+.form-panel {
+    width: 48%;
+    background: #ffffff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 50px;
+}
+
+.login-box {
+    width: 100%;
+    max-width: 410px;
+}
+
+.mobile-brand {
+    display: none;
+}
+
+.welcome {
+    margin-bottom: 38px;
+}
+
+.welcome .eyebrow {
+    color: #6484ae;
+}
+
+.welcome h2 {
+    font-size: 30px;
+    letter-spacing: -1px;
+    margin-top: 15px;
+    margin-bottom: 10px;
+}
+
+.welcome p {
+    font-size: 14px;
+    color: #8290a3;
+    line-height: 1.6;
+}
+
+/* INPUTS */
+
+.input-group {
+    margin-bottom: 23px;
+}
+
+.input-group label {
+    display: block;
+    font-size: 13px;
+    font-weight: 600;
+    margin-bottom: 10px;
+    color: #26364d;
+}
+
+.input-group input {
+    width: 100%;
+    height: 50px;
+    border: 1px solid #dce2eb;
+    border-radius: 7px;
+    padding: 0 15px;
+    font-family: inherit;
+    font-size: 13px;
+    outline: none;
+    transition: 0.2s;
+}
+
+.input-group input:focus {
+    border-color: #426caa;
+    box-shadow: 0 0 0 3px rgba(66,108,170,0.10);
+}
+
+.input-group input::placeholder {
+    color: #aab3c0;
+}
+
+/* PALAVRA-PASSE */
+
+.password-wrapper {
+    position: relative;
+}
+
+.password-wrapper input {
+    padding-right: 75px;
+}
+
+.password-wrapper button {
+    position: absolute;
+    right: 14px;
+    top: 50%;
+    transform: translateY(-50%);
+    background: none;
+    border: none;
+    color: #426caa;
+    font-size: 12px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+/* OPÇÕES */
+
+.form-options {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+    margin: 5px 0 28px;
+    font-size: 11px;
+}
+
+.remember {
+    display: flex;
+    align-items: center;
+    gap: 7px;
+    color: #68778c;
+    cursor: pointer;
+}
+
+.remember input {
+    accent-color: #173c69;
+}
+
+.forgot-password {
+    color: #426caa;
+    text-decoration: none;
+    font-weight: 600;
+}
+
+/* BOTÃO */
+
+.login-button {
+    width: 100%;
+    height: 51px;
+    background: #17385f;
+    color: white;
+    border: none;
+    border-radius: 7px;
+    font-family: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    transition: 0.2s;
+}
+
+.login-button:hover {
+    background: #244e7d;
+}
+
+.login-button span {
+    font-size: 19px;
+}
+
+/* MENSAGEM */
+
+.message {
+    margin-top: 15px;
+    font-size: 12px;
+    text-align: center;
+    color: #b45309;
+}
+
+/* RODAPÉ */
+
+.login-footer {
+    margin-top: 35px;
+    padding-top: 25px;
+    border-top: 1px solid #edf0f4;
+    font-size: 11px;
+    color: #8793a4;
+    text-align: center;
+}
+
+.login-footer a {
+    color: #426caa;
+    font-weight: 600;
+    text-decoration: none;
+}
+
+/* RESPONSIVIDADE */
+
+@media (max-width: 850px) {
+
+    .brand-panel {
+        width: 45%;
+        padding: 35px;
+    }
+
+    .form-panel {
+        width: 55%;
+        padding: 30px;
+    }
+
+    .brand-content h1 {
+        font-size: 36px;
+    }
+
+}
+
+@media (max-width: 650px) {
+
+    .login-container {
+        flex-direction: column;
+    }
+
+    .brand-panel {
+        display: none;
+    }
+
+    .form-panel {
+        width: 100%;
+        min-height: 100vh;
+        padding: 30px 24px;
+    }
+
+    .mobile-brand {
+        display: flex;
+        align-items: center;
+        gap: 10px;
+        font-size: 21px;
+        font-weight: 700;
+        margin-bottom: 65px;
+    }
+
+    .mobile-brand .brand-icon {
+        background: #17385f;
+        color: white;
+    }
+
+    .welcome h2 {
+        font-size: 27px;
+    }
+
+    .form-options {
+        flex-wrap: wrap;
+    }
+
 }

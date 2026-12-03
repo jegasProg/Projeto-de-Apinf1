@@ -1,0 +1,364 @@
+
+<!DOCTYPE html>
+<html lang="pt-PT">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>ClassPlan | Início</title>
+
+    <link rel="stylesheet" href="home.css">
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+
+<body>
+
+    <div class="dashboard">
+
+        <!-- SIDEBAR -->
+
+        <aside class="sidebar">
+
+            <div class="sidebar-brand">
+                <div class="brand-icon">CP</div>
+                <span>ClassPlan</span>
+            </div>
+
+            <div class="sidebar-section">
+                <span class="section-label">MENU PRINCIPAL</span>
+
+                <nav class="navigation">
+
+                    <a href="#" class="nav-link active">
+                        <span class="nav-icon">⌂</span>
+                        Início
+                    </a>
+
+                    <a href="turmas.html" class="nav-link">As minhas turmas</a>
+
+                    <a href="#" class="nav-link">
+                        <span class="nav-icon">▤</span>
+                        Plantas da sala
+                    </a>
+
+                    <a href="#" class="nav-link">
+                        <span class="nav-icon">✉</span>
+                        Sugestões
+                        <span class="notification">3</span>
+                    </a>
+
+                    <a href="#" class="nav-link">
+                        <span class="nav-icon">◷</span>
+                        Histórico
+                    </a>
+
+                </nav>
+            </div>
+
+            <div class="sidebar-bottom">
+
+                <span class="section-label">PREFERÊNCIAS</span>
+
+                <a href="#" class="nav-link">
+                    <span class="nav-icon">⚙</span>
+                    Definições
+                </a>
+
+                <div class="sidebar-profile">
+                    <div class="avatar">PR</div>
+
+                    <div class="profile-info">
+                        <strong>Professor</strong>
+                        <span>Docente</span>
+                    </div>
+
+                </div>
+
+                <button class="logout-button" id="logoutButton">
+                    <span>↪</span>
+                    Terminar sessão
+                </button>
+
+            </div>
+
+        </aside>
+
+
+        <!-- CONTEÚDO PRINCIPAL -->
+
+        <main class="main-content">
+
+            <!-- HEADER -->
+
+            <header class="topbar">
+
+                <div>
+                    <span class="breadcrumb">ClassPlan / Início</span>
+                </div>
+
+                <div class="topbar-right">
+
+                    <button class="notification-button">
+                        ♧
+                        <span class="notification-dot"></span>
+                    </button>
+
+                    <div class="user-info">
+                        <div class="avatar">PR</div>
+
+                        <div class="user-text">
+                            <strong>Professor</strong>
+                            <span>Docente</span>
+                        </div>
+                    </div>
+
+                </div>
+
+            </header>
+
+
+            <!-- DASHBOARD -->
+
+            <div class="content-wrapper">
+
+                <section class="welcome-section">
+
+                    <div>
+                        <span class="welcome-label">PAINEL DE CONTROLO</span>
+
+                        <h1>Bom dia, Professor!</h1>
+
+                        <p>
+                            Consulte as suas turmas e acompanhe
+                            as últimas atualizações.
+                        </p>
+                    </div>
+
+                    <div class="date-display" id="currentDate"></div>
+
+                </section>
+
+
+                <!-- ESTATÍSTICAS -->
+
+                <section class="stats-grid">
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Turmas associadas</span>
+                            <div class="stat-icon blue">▦</div>
+                        </div>
+
+                        <h2>4</h2>
+                        <p>Turmas disponíveis</p>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Alunos</span>
+                            <div class="stat-icon purple">♧</div>
+                        </div>
+
+                        <h2>96</h2>
+                        <p>Alunos nas suas turmas</p>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Sugestões pendentes</span>
+                            <div class="stat-icon orange">✉</div>
+                        </div>
+
+                        <h2>3</h2>
+                        <p>Aguardam análise</p>
+                    </div>
+
+
+                    <div class="stat-card">
+                        <div class="stat-top">
+                            <span>Alterações recentes</span>
+                            <div class="stat-icon green">↗</div>
+                        </div>
+
+                        <h2>8</h2>
+                        <p>Atualizações realizadas</p>
+                    </div>
+
+                </section>
+
+
+                <!-- SECÇÃO INFERIOR -->
+
+                <div class="dashboard-grid">
+
+                    <!-- TURMAS -->
+
+                    <section class="panel classes-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <h2>As minhas turmas</h2>
+                                <p>Aceda às plantas das suas turmas.</p>
+                            </div>
+
+                            <a href="#" class="view-all">Ver todas →</a>
+
+                        </div>
+
+
+                        <div class="class-list">
+
+                            <div class="class-item">
+
+                                <div class="class-icon">12</div>
+
+                                <div class="class-info">
+                                    <strong>12.º A</strong>
+                                    <span>25 alunos</span>
+                                </div>
+
+                                <span class="class-status">Ativa</span>
+
+                                <button class="class-arrow">→</button>
+
+                            </div>
+
+
+                            <div class="class-item">
+
+                                <div class="class-icon">12</div>
+
+                                <div class="class-info">
+                                    <strong>12.º B</strong>
+                                    <span>24 alunos</span>
+                                </div>
+
+                                <span class="class-status">Ativa</span>
+
+                                <button class="class-arrow">→</button>
+
+                            </div>
+
+
+                            <div class="class-item">
+
+                                <div class="class-icon">11</div>
+
+                                <div class="class-info">
+                                    <strong>11.º A</strong>
+                                    <span>23 alunos</span>
+                                </div>
+
+                                <span class="class-status">Ativa</span>
+
+                                <button class="class-arrow">→</button>
+
+                            </div>
+
+
+                            <div class="class-item">
+
+                                <div class="class-icon">11</div>
+
+                                <div class="class-info">
+                                    <strong>11.º B</strong>
+                                    <span>24 alunos</span>
+                                </div>
+
+                                <span class="class-status">Ativa</span>
+
+                                <button class="class-arrow">→</button>
+
+                            </div>
+
+                        </div>
+
+                    </section>
+
+
+                    <!-- ATIVIDADE RECENTE -->
+
+                    <section class="panel activity-panel">
+
+                        <div class="panel-header">
+
+                            <div>
+                                <h2>Atividade recente</h2>
+                                <p>Últimas atualizações das turmas.</p>
+                            </div>
+
+                        </div>
+
+
+                        <div class="activity-list">
+
+                            <div class="activity-item">
+                                <div class="activity-dot blue-dot"></div>
+
+                                <div>
+                                    <strong>Planta atualizada</strong>
+                                    <p>12.º A · Professor João</p>
+                                    <span>Há 20 minutos</span>
+                                </div>
+                            </div>
+
+
+                            <div class="activity-item">
+                                <div class="activity-dot orange-dot"></div>
+
+                                <div>
+                                    <strong>Nova sugestão</strong>
+                                    <p>12.º B · Professor Miguel</p>
+                                    <span>Há 1 hora</span>
+                                </div>
+                            </div>
+
+
+                            <div class="activity-item">
+                                <div class="activity-dot green-dot"></div>
+
+                                <div>
+                                    <strong>Alteração aprovada</strong>
+                                    <p>11.º A · Diretor de Turma</p>
+                                    <span>Há 3 horas</span>
+                                </div>
+                            </div>
+
+
+                            <div class="activity-item">
+                                <div class="activity-dot blue-dot"></div>
+
+                                <div>
+                                    <strong>Turma atualizada</strong>
+                                    <p>11.º B · Professor Pedro</p>
+                                    <span>Ontem</span>
+                                </div>
+                            </div>
+
+                        </div>
+
+                    </section>
+
+                </div>
+
+                <footer class="dashboard-footer">
+                    © 2026 ClassPlan. Todos os direitos reservados.
+                </footer>
+
+            </div>
+
+        </main>
+
+    </div>
+
+    <script src="home.js"></script>
+
+</body>
+</html>

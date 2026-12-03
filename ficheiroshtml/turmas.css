@@ -1,0 +1,197 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f4f6fa;
+    color: #172b4d;
+}
+
+.topbar {
+    height: 75px;
+    background: white;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 7%;
+    border-bottom: 1px solid #e8ebf0;
+}
+
+.logo {
+    font-size: 25px;
+    font-weight: bold;
+    color: #102747;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #4779c7;
+}
+
+.back-link {
+    color: #53647b;
+    text-decoration: none;
+    font-size: 14px;
+}
+
+.container {
+    max-width: 1150px;
+    margin: 55px auto;
+    padding: 0 25px;
+}
+
+.eyebrow {
+    color: #4779c7;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+    margin-bottom: 12px;
+}
+
+.page-heading h1 {
+    font-size: 34px;
+    margin-bottom: 12px;
+}
+
+.page-heading > p:last-child {
+    color: #718096;
+    margin-bottom: 40px;
+}
+
+.year-section {
+    margin-bottom: 38px;
+}
+
+.year-title {
+    font-size: 21px;
+    margin-bottom: 17px;
+}
+
+.classes-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(145px, 1fr));
+    gap: 16px;
+}
+
+.class-card {
+    background: white;
+    border: 1px solid #e6eaf0;
+    border-radius: 12px;
+    padding: 23px;
+    cursor: pointer;
+    text-align: left;
+    transition: 0.2s;
+}
+
+.class-card:hover {
+    transform: translateY(-4px);
+    border-color: #4779c7;
+    box-shadow: 0 7px 20px #10274712;
+}
+
+.class-card h3 {
+    font-size: 25px;
+    color: #102747;
+    margin-bottom: 8px;
+}
+
+.class-card p {
+    color: #8793a5;
+    font-size: 13px;
+}
+
+.total {
+    color: #718096;
+    margin-top: 30px;
+    font-size: 14px;
+}
+
+/* Janela de seleção */
+
+.modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #10274799;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+.modal.active {
+    display: flex;
+}
+
+.modal-content {
+    background: white;
+    width: 100%;
+    max-width: 420px;
+    padding: 35px;
+    border-radius: 16px;
+    position: relative;
+}
+
+.modal-content h2 {
+    font-size: 30px;
+    margin-bottom: 12px;
+}
+
+.modal-content > p:not(.eyebrow) {
+    color: #718096;
+    margin-bottom: 22px;
+}
+
+.close-button {
+    position: absolute;
+    top: 15px;
+    right: 20px;
+    border: none;
+    background: none;
+    font-size: 27px;
+    cursor: pointer;
+    color: #718096;
+}
+
+.action-button,
+.secondary-button {
+    width: 100%;
+    padding: 14px;
+    border-radius: 8px;
+    font-size: 14px;
+    cursor: pointer;
+    margin-top: 10px;
+}
+
+.action-button {
+    background: #102747;
+    color: white;
+    border: none;
+}
+
+.secondary-button {
+    background: white;
+    color: #102747;
+    border: 1px solid #dce2eb;
+}
+
+.action-button:hover {
+    background: #1d3d68;
+}
+
+.secondary-button:hover {
+    background: #f4f6fa;
+}
+
+@media (max-width: 600px) {
+    .container {
+        margin-top: 35px;
+    }
+
+    .page-heading h1 {
+        font-size: 28px;
+    }
+}
