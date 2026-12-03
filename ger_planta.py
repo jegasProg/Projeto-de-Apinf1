@@ -1,11 +1,33 @@
-from math import ceil
 
 class Aluno:
-	def __init__(self, nome, media, miopia=False, conversador=False):
+	def __init__(self, nome, media, miopia=False, conversador=False, altura=0):
 		self.nome = nome
 		self.media = media
 		self.miopia = miopia
 		self.conversador = conversador
+		self.altura = altura
+
+def ordem_da_mesa(grupo):
+    """Devolve a 'posição' da mesa: as mesas com valores menores ficam à frente."""
+    # Há alguém com miopia nesta mesa?
+    tem_miopia = False
+    for aluno in grupo:
+        if aluno.miopia:
+            tem_miopia = True
+
+    # Altura do aluno mais alto da mesa.
+    altura_maxima = 0
+    for aluno in grupo:
+        if aluno.altura > altura_maxima:
+            altura_maxima = aluno.altura
+
+    if tem_miopia:
+        prioridade = 0  # vai para a frente
+    else:
+        prioridade = 1  # vem depois
+
+    # O Python compara primeiro a prioridade; se for igual, compara a altura.
+    return (prioridade, altura_maxima)
 
 def gerar_planta(alunos):
 	if not alunos:
@@ -21,13 +43,13 @@ def gerar_planta(alunos):
 			nao_conversadores.append(aluno)
 	grupos = []
 	while conversadores and nao_conversadores:
-		# Um conversador só partilha o par com um aluno não conversador.
 		grupos.append([nao_conversadores.pop(0), conversadores.pop()])
+	while len(nao_conversadores) >= 2:
+		grupos.append([nao_conversadores.pop(0), nao_conversadores.pop()])
 	for aluno in conversadores + nao_conversadores:
 		grupos.append([aluno])
 
-	grupos.sort(key=lambda grupo: not any(aluno.miopia for aluno in grupo))
-
+	grupos.sort(key=ordem_da_mesa)
 	# Cada lugar é identificado por uma coordenada (fila, coluna), começando em 1.
 	lugares = {}
 	for indice_grupo, grupo in enumerate(grupos):
@@ -89,7 +111,16 @@ def main():
 			if conversador in {"s", "sim", "n", "não", "nao"}:
 				break
 			print("Resposta inválida. Introduza s ou n.")
-		alunos.append(Aluno(nome, media, resposta in {"s", "sim"}, conversador in {"s", "sim"}))
+		while True:
+			try:
+				altura = float(input(f"Altura de {nome} (em metros): ").replace(",", "."))
+				if altura > 0:
+					break
+				elif altura <= 0:
+					print("Altura inválida. Introduza um valor positivo.")
+			except ValueError:
+				print("Altura inválida. Introduza um valor positivo.")
+		alunos.append(Aluno(nome, media, resposta in {"s", "sim"}, conversador in {"s", "sim"}, altura))
 
 	mostrar_planta(gerar_planta(alunos))
 
