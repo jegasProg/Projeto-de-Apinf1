@@ -1,26 +1,144 @@
+
 <!DOCTYPE html>
-<html lang="pt">
+<html lang="pt-PT">
 <head>
     <meta charset="UTF-8">
-    <title>ClassPlan</title>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ClassPlan | Iniciar sessão</title>
     <link rel="stylesheet" href="style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
 
 <body>
-<h1>ClassPlan - Gestão de Salas</h1>
-<p>Organiza a tua sala de aula de forma simples.</p>
-<div>
-    <h2>As minhas turmas</h2>
-    <div class="cartao-turma">
-        <h3>12ºA</h3>
-        <p>28 alunos</p>
-      
-    </div>
 
-    <div class="cartao-turma">
-        <h3>12ºB</h3>
-        <p>25 alunos</p>
-    </div>
-</div>
+    <main class="login-container">
+
+        <!-- PAINEL ESQUERDO -->
+        <section class="brand-panel">
+
+            <div class="brand">
+                <div class="brand-icon">CP</div>
+                <span>ClassPlan</span>
+            </div>
+
+            <div class="brand-content">
+                <span class="eyebrow">GESTÃO INTELIGENTE DE TURMAS</span>
+
+               <h1>Cada aluno no lugar certo.<br>
+                   Cada professor em <span>sintonia.</span>
+                </h1>
+
+                <p>
+                    Organize, visualize e partilhe plantas de sala de aula.
+                    Uma plataforma que aproxima professores e facilita
+                    a organização de cada turma.
+                </p>
+
+                <div class="feature-list">
+                    <div class="feature">
+                        <span class="feature-check">✓</span>
+                        Organização simples das turmas
+                    </div>
+
+                    <div class="feature">
+                        <span class="feature-check">✓</span>
+                        Colaboração entre professores
+                    </div>
+
+                    <div class="feature">
+                        <span class="feature-check">✓</span>
+                        Histórico de alterações
+                    </div>
+                </div>
+            </div>
+
+            <div class="brand-footer">
+                © 2026 ClassPlan. Todos os direitos reservados.
+            </div>
+
+        </section>
+
+
+        <!-- PAINEL DIREITO -->
+        <section class="form-panel">
+
+            <div class="login-box">
+
+                <div class="mobile-brand">
+                    <div class="brand-icon">CP</div>
+                    <span>ClassPlan</span>
+                </div>
+
+                <div class="welcome">
+                    <span class="eyebrow">ÁREA DE PROFESSORES</span>
+                    <h2>Bem-vindo de volta</h2>
+                    <p>Introduza os seus dados para aceder à plataforma.</p>
+                </div>
+
+                <form id="loginForm">
+
+                    <div class="input-group">
+                        <label for="email">E-mail institucional</label>
+                        <input
+                            type="email"
+                            id="email"
+                            placeholder="nome@escola.pt"
+                            required
+                        >
+                    </div>
+
+                    <div class="input-group">
+                        <label for="password">Palavra-passe</label>
+
+                        <div class="password-wrapper">
+                            <input
+                                type="password"
+                                id="password"
+                                placeholder="Introduza a sua palavra-passe"
+                                required
+                            >
+
+                            <button type="button" id="togglePassword">
+                                Mostrar
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="remember">
+                            <input type="checkbox" id="remember">
+                            <span>Manter sessão iniciada</span>
+                        </label>
+
+                        <a href="#" class="forgot-password">
+                            Esqueceu-se da palavra-passe?
+                        </a>
+                    </div>
+
+                    <button type="submit" class="login-button">
+                        Iniciar sessão
+                        <span>→</span>
+                    </button>
+
+                    <p id="message" class="message" aria-live="polite"></p>
+
+                </form>
+
+                <div class="login-footer">
+                    Problemas no acesso?
+                    <a href="mailto:suporte@escola.pt">Contacte o administrador</a>
+                </div>
+
+            </div>
+
+        </section>
+
+    </main>
+
+    <script src="script.js"></script>
+
 </body>
 </html>
+
