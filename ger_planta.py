@@ -1,33 +1,97 @@
+mesaporfila = 3
+posporta = input("a porta da sala está aonde: cima a esquerda, cima a direita, baixo a esquerda ou baixo a direita? ").strip().lower()
+posjanelas = input("As janelas estão do lado direito, esquerdo").strip().lower()
 
 class Aluno:
-	def __init__(self, nome, media, miopia=False, conversador=False, altura=0):
+	def __init__(self, nome, media, miopia=False, conversador=False, altura=0, audição=False, nee=False):
 		self.nome = nome
 		self.media = media
 		self.miopia = miopia
 		self.conversador = conversador
 		self.altura = altura
-
+		self.audição = audição
+		self.nee = nee
+def tem_nee(grupo):
+	for aluno in grupo:
+		if aluno.nee:
+			return True
+	return False
 def ordem_da_mesa(grupo):
-    """Devolve a 'posição' da mesa: as mesas com valores menores ficam à frente."""
-    # Há alguém com miopia nesta mesa?
-    tem_miopia = False
-    for aluno in grupo:
-        if aluno.miopia:
-            tem_miopia = True
+	"""Devolve a 'posição' da mesa: as mesas com valores menores ficam à frente."""
+	nee = tem_nee(grupo)
+	
+	audição = False
+	for aluno in grupo:
+		if aluno.audição:
+			audição = True
+			
+	tem_miopia = False
+	for aluno in grupo:
+		if aluno.miopia:
+			tem_miopia = True
 
-    # Altura do aluno mais alto da mesa.
-    altura_maxima = 0
-    for aluno in grupo:
-        if aluno.altura > altura_maxima:
-            altura_maxima = aluno.altura
+	# Altura do aluno mais alto da mesa.
+	altura_maxima = 0
+	for aluno in grupo:
+		if aluno.altura > altura_maxima:
+			altura_maxima = aluno.altura
+	if nee:
+		prioridade = 0
 
-    if tem_miopia:
-        prioridade = 0  # vai para a frente
-    else:
-        prioridade = 1  # vem depois
+	if audição:
+		prioridade = 1
 
-    # O Python compara primeiro a prioridade; se for igual, compara a altura.
-    return (prioridade, altura_maxima)
+	elif tem_miopia:
+		prioridade = 2 
+	
+	else:
+		prioridade = 3 
+
+	# O Python compara primeiro a prioridade; se for igual, compara a altura.
+	return (prioridade, altura_maxima)
+
+def perto_distração(posicao,total_filas, posporta, posjanelas):
+	fila = posicao // mesaporfila
+	mesa = posicao % mesaporfila
+	ultima_mesa = mesaporfila - 1
+
+	if mesa == 0 and (posjanelas == "esquerdo"):
+		return True
+	if mesa == ultima_mesa and (posjanelas == "direito"):
+		return True
+
+	if "cima" in posporta and fila == 0:
+		fila_porta = 0
+	else:
+		fila_porta = total_filas - 1
+	if "esquerda" in posporta:
+		mesa_porta = 0
+	else:
+		mesa_porta = ultima_mesa
+	if fila == fila_porta and mesa == mesa_porta:
+		return True
+	
+	return False
+
+def escolher_posicoes(grupos, posporta, posjanelas):
+	"""Para cada mesa (já ordenada), escolhe a posição (0, 1, 2, ...) na sala.
+	Posição 0 = fila 1, mesa 0; posição 1 = fila 1, mesa 1; etc."""
+	total_filas = (len(grupos) + mesaporfila - 1) // mesaporfila
+	posicoes_livres = list(range(len(grupos)))
+	posicoes = []
+	for grupo in grupos:
+		escolhida = None
+		if tem_nee(grupo):
+			# Procura a primeira posição livre longe de portas e janelas.
+			for posicao in posicoes_livres:
+				if not perto_distração(posicao, total_filas, posporta, posjanelas):
+					escolhida = posicao
+					break
+		if escolhida is None:
+			escolhida = posicoes_livres[0]  # a primeira livre
+		posicoes_livres.remove(escolhida)
+		posicoes.append(escolhida)
+	return posicoes
 
 def gerar_planta(alunos):
 	if not alunos:
@@ -114,13 +178,23 @@ def main():
 		while True:
 			try:
 				altura = float(input(f"Altura de {nome} (em metros): ").replace(",", "."))
-				if altura > 0:
+				if 0 <= altura <= 2.5:  # Assuming a reasonable maximum height
 					break
-				elif altura <= 0:
-					print("Altura inválida. Introduza um valor positivo.")
+				else:
+					print("Altura inválida. Introduza um valor entre 0 e 2.5.")
 			except ValueError:
-				print("Altura inválida. Introduza um valor positivo.")
-		alunos.append(Aluno(nome, media, resposta in {"s", "sim"}, conversador in {"s", "sim"}, altura))
+				print("Altura inválida. Introduza um valor entre 0 e 2.5.")
+		while True:
+			audição = input(f"{nome} tem problemas de audição? (s/n): ").strip().lower()
+			if audição in {"s", "sim", "n", "não", "nao"}:
+				break
+			print("Resposta inválida. Introduza s ou n.")
+		while True:
+			nee = input(f"{nome} tem necessidades educativas especiais? (s/n): ").strip().lower()
+			if nee in {"s", "sim", "n", "não", "nao"}:
+				break
+			print("Resposta inválida. Introduza s ou n.")
+		alunos.append(Aluno(nome, media, resposta in {"s", "sim"}, conversador in {"s", "sim"}, altura, audição in {"s", "sim"}, nee in {"s", "sim"}))
 
 	mostrar_planta(gerar_planta(alunos))
 
