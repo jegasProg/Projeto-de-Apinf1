@@ -1,0 +1,405 @@
+
+/* CONFIGURAÇÃO GERAL */
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    font-family: Arial, sans-serif;
+    background: #f4f6fa;
+    color: #172033;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+.topbar {
+    height: 70px;
+    background: #101d35;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0 5%;
+}
+
+.logo {
+    color: white;
+    font-size: 24px;
+    font-weight: bold;
+    text-decoration: none;
+}
+
+.logo span {
+    color: #5b9cff;
+}
+
+.back-link {
+    color: white;
+    text-decoration: none;
+}
+
+.container {
+    max-width: 1450px;
+    margin: 35px auto;
+    padding: 0 25px;
+}
+
+.page-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 30px;
+    gap: 20px;
+}
+
+.eyebrow {
+    color: #3978d6;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+h1 {
+    margin: 5px 0;
+    font-size: 30px;
+}
+
+.subtitle {
+    color: #718096;
+}
+
+.save-button {
+    background: #2463c5;
+    color: white;
+    border: 0;
+    padding: 13px 22px;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+/* CONFIGURAÇÃO DA SALA */
+
+.room-setup {
+    background: white;
+    padding: 30px;
+    border-radius: 14px;
+    box-shadow: 0 4px 20px #0000000c;
+    max-width: 900px;
+    margin: 0 auto;
+}
+
+.room-setup h2 {
+    margin-top: 0;
+    font-size: 25px;
+}
+
+.setup-instructions {
+    background: #f1f5fb;
+    padding: 15px;
+    border-radius: 8px;
+    line-height: 1.8;
+    margin: 20px 0;
+}
+
+.setup-options {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin: 20px 0;
+}
+
+.setup-type {
+    padding: 12px 20px;
+    background: #edf1f7;
+    border: 2px solid transparent;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: bold;
+}
+
+.setup-type.active {
+    background: #e4efff;
+    border-color: #2463c5;
+    color: #2463c5;
+}
+
+#setup-current {
+    font-weight: bold;
+    margin: 20px 0;
+}
+
+/* ESQUEMA DAS QUATRO PAREDES */
+
+.room-diagram {
+    width: 100%;
+    max-width: 620px;
+    height: 390px;
+    margin: 25px auto;
+    display: grid;
+    grid-template-columns: 65px 1fr 65px;
+    grid-template-rows: 65px 1fr 65px;
+    gap: 5px;
+}
+
+.wall {
+    background: #dce5f1;
+    border: 3px solid #9aabc1;
+    border-radius: 8px;
+    color: #263b59;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.wall:hover {
+    background: #c6dcff;
+    border-color: #2463c5;
+}
+
+.wall.selected {
+    background: #2463c5;
+    border-color: #17458e;
+    color: white;
+}
+
+.wall-top {
+    grid-column: 2;
+    grid-row: 1;
+}
+
+.wall-left {
+    grid-column: 1;
+    grid-row: 2;
+    writing-mode: vertical-rl;
+    transform: rotate(180deg);
+}
+
+.wall-right {
+    grid-column: 3;
+    grid-row: 2;
+    writing-mode: vertical-rl;
+}
+
+.wall-bottom {
+    grid-column: 2;
+    grid-row: 3;
+}
+
+.room-middle {
+    grid-column: 2;
+    grid-row: 2;
+    background: #f6f8fc;
+    border: 2px dashed #cbd5e1;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #8794a8;
+    font-weight: bold;
+    font-size: 14px;
+}
+
+.setup-summary {
+    background: #f5f7fb;
+    border-radius: 8px;
+    padding: 15px 20px;
+    margin: 25px 0;
+}
+
+.setup-summary p {
+    margin: 8px 0;
+}
+
+/* EDITOR */
+
+.editor {
+    display: grid;
+    grid-template-columns: 300px minmax(0, 1fr);
+    gap: 22px;
+    align-items: start;
+}
+
+.toolbar,
+.workspace {
+    background: white;
+    border-radius: 12px;
+    padding: 22px;
+    box-shadow: 0 4px 18px #0000000a;
+}
+
+.toolbar h2,
+.workspace h2 {
+    font-size: 18px;
+}
+
+.toolbar p,
+.editor-help {
+    color: #718096;
+    font-size: 13px;
+    line-height: 1.5;
+}
+
+.tool-button {
+    display: block;
+    width: 100%;
+    padding: 12px;
+    margin: 9px 0;
+    background: #f0f4fa;
+    border: 1px solid #dce4ef;
+    border-radius: 7px;
+    cursor: pointer;
+    text-align: left;
+}
+
+.tool-button:hover {
+    background: #e1ebfa;
+}
+
+.toolbar-divider {
+    height: 1px;
+    background: #e5eaf1;
+    margin: 22px 0;
+}
+
+.delete-button {
+    width: 100%;
+    padding: 12px;
+    background: #fff0f0;
+    color: #c03939;
+    border: 1px solid #f3caca;
+    border-radius: 7px;
+    cursor: pointer;
+}
+
+.workspace-heading {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 10px;
+}
+
+.workspace-heading span {
+    color: #8794a8;
+    font-size: 12px;
+}
+
+.room-wrapper {
+    overflow: auto;
+    margin-top: 20px;
+    padding: 10px;
+    background: #f3f5f9;
+    border-radius: 8px;
+}
+
+.classroom {
+    position: relative;
+    min-width: 650px;
+    height: 650px;
+    background-color: white;
+    background-image:
+        linear-gradient(#e7ebf1 1px, transparent 1px),
+        linear-gradient(90deg, #e7ebf1 1px, transparent 1px);
+    background-size: 25px 25px;
+    border: 3px solid #64748b;
+    overflow: hidden;
+}
+
+.room-element {
+    position: absolute;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    border-radius: 5px;
+    cursor: grab;
+    user-select: none;
+    touch-action: none;
+    white-space: pre-line;
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.room-element:active {
+    cursor: grabbing;
+}
+
+.room-element.selected {
+    outline: 3px solid #2463c5;
+}
+
+.desk {
+    width: 75px;
+    height: 55px;
+    background: #dbeafe;
+    border: 2px solid #4d86d7;
+}
+
+.teacher {
+    width: 115px;
+    height: 65px;
+    background: #fef0c7;
+    border: 2px solid #d5a12b;
+}
+
+.board {
+    width: 200px;
+    height: 25px;
+    background: #344b67;
+    color: white;
+}
+
+.door {
+    width: 75px;
+    height: 30px;
+    background: #e7d5c3;
+    border: 2px solid #a77b51;
+}
+
+.window {
+    width: 100px;
+    height: 20px;
+    background: #c5efff;
+    border: 2px solid #48a9d1;
+}
+
+.student-item {
+    background: #f1f5fb;
+    padding: 10px;
+    border-radius: 7px;
+    margin: 7px 0;
+    cursor: grab;
+    border: 1px solid #dce4ef;
+}
+
+.student-item:active {
+    cursor: grabbing;
+}
+
+@media (max-width: 900px) {
+    .editor {
+        grid-template-columns: 1fr;
+    }
+
+    .page-heading {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+}
+
+@media (max-width: 600px) {
+    .room-setup {
+        padding: 18px;
+    }
+
+    .room-diagram {
+        height: 300px;
+        grid-template-columns: 48px 1fr 48px;
+        grid-template-rows: 55px 1fr 55px;
+    }
+
+    .container {
+        padding: 0 12px;
+    }
+}

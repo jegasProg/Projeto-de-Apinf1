@@ -1,0 +1,148 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Editor de Sala | ClassPlan</title>
+    <link rel="stylesheet" href="planta.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <a href="home.html" class="logo">Class<span>Plan</span></a>
+        <a href="turmas.html" class="back-link">← Voltar às turmas</a>
+    </header>
+
+    <main class="container">
+
+        <div class="page-heading">
+            <div>
+                <p class="eyebrow">EDITOR DE SALAS</p>
+                <h1 id="class-title">Planta da sala</h1>
+                <p class="subtitle">Organiza os elementos da sala de aula.</p>
+            </div>
+
+            <button id="save-layout" class="save-button">
+                Guardar disposição
+            </button>
+        </div>
+
+        <!-- CONFIGURAÇÃO INICIAL DA SALA -->
+        <section id="room-setup" class="room-setup" hidden>
+
+            <h2>Configurar sala</h2>
+            <p>Escolhe onde estão os elementos da tua sala.</p>
+
+            <div class="setup-instructions">
+                <strong>1.</strong> Escolhe o elemento que queres posicionar.
+                <br>
+                <strong>2.</strong> Clica na parede correspondente no esquema.
+            </div>
+
+            <div class="setup-options">
+                <button type="button" class="setup-type active"
+                    data-config-type="board">Quadro</button>
+
+                <button type="button" class="setup-type"
+                    data-config-type="windows">Janelas</button>
+
+                <button type="button" class="setup-type"
+                    data-config-type="door">Porta</button>
+            </div>
+
+            <p id="setup-current">A escolher a localização do quadro.</p>
+
+            <div class="room-diagram">
+
+                <button type="button" class="wall wall-top"
+                    data-wall="top">FRENTE</button>
+
+                <button type="button" class="wall wall-left"
+                    data-wall="left">ESQUERDA</button>
+
+                <div class="room-middle">
+                    <span>INTERIOR DA SALA</span>
+                </div>
+
+                <button type="button" class="wall wall-right"
+                    data-wall="right">DIREITA</button>
+
+                <button type="button" class="wall wall-bottom"
+                    data-wall="bottom">TRÁS</button>
+
+            </div>
+
+            <div class="setup-summary">
+                <p><strong>Quadro:</strong> <span id="summary-board">Por escolher</span></p>
+                <p><strong>Janelas:</strong> <span id="summary-windows">Por escolher</span></p>
+                <p><strong>Porta:</strong> <span id="summary-door">Por escolher</span></p>
+            </div>
+
+            <button type="button" id="create-room" class="save-button">
+                Criar sala
+            </button>
+
+        </section>
+
+        <!-- EDITOR -->
+        <section id="room-editor" class="editor" hidden>
+
+            <aside class="toolbar">
+
+                <h2>Elementos</h2>
+                <p>Adiciona elementos à sala.</p>
+
+                <button class="tool-button" data-add="desk">+ Secretária</button>
+                <button class="tool-button" data-add="teacher">+ Mesa do professor</button>
+                <button class="tool-button" data-add="board">+ Quadro</button>
+                <button class="tool-button" data-add="door">+ Porta</button>
+                <button class="tool-button" data-add="window">+ Janela</button>
+
+                <div class="toolbar-divider"></div>
+
+                <h2>Alunos</h2>
+                <p>Arrasta um aluno da lista para uma secretária.</p>
+
+                <div id="available-students"></div>
+
+                <div class="toolbar-divider"></div>
+
+                <button id="delete-element" class="delete-button">
+                    Eliminar elemento selecionado
+                </button>
+
+                <button type="button" id="change-room-setup" class="tool-button">
+                    Alterar configuração da sala
+                </button>
+
+            </aside>
+
+            <section class="workspace">
+
+                <div class="workspace-heading">
+                    <h2>Área da sala</h2>
+                    <span>Grelha de organização</span>
+                </div>
+
+                <div class="room-wrapper">
+                    <div id="classroom" class="classroom">
+                        <!-- Elementos criados pelo JavaScript -->
+                    </div>
+                </div>
+
+                <p class="editor-help">
+                    Arrasta os elementos para os mover e arrasta os alunos
+                    para as secretárias.
+                </p>
+
+            </section>
+
+        </section>
+
+    </main>
+
+    <script src="planta.js"></script>
+
+</body>
+</html>

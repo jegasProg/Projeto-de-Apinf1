@@ -1,0 +1,141 @@
+
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Turma | ClassPlan</title>
+    <link rel="stylesheet" href="turma.css">
+</head>
+<body>
+
+    <header class="topbar">
+        <a href="home.html" class="logo">Class<span>Plan</span></a>
+        <a href="turmas.html" class="back-link">← Voltar às turmas</a>
+    </header>
+
+    <main class="container">
+
+        <p class="eyebrow">GESTÃO ESCOLAR</p>
+        <h1 id="class-title">Turma</h1>
+        <p class="subtitle">Informação e gestão da turma selecionada.</p>
+
+        <section class="stats">
+            <div class="stat-card">
+                <h2 id="student-count">0</h2>
+                <p>Alunos</p>
+            </div>
+
+            <div class="stat-card">
+                <h2>1</h2>
+                <p>Diretor de turma</p>
+            </div>
+        </section>
+
+        <section class="info-card">
+            <h2>Diretor de turma</h2>
+            <p>Professor responsável: <strong>Professor de Exemplo</strong></p>
+        </section>
+
+        <section class="students-section">
+
+            <div class="section-heading">
+                <div>
+                    <h2>Lista de alunos</h2>
+                    <p>Alunos inscritos nesta turma</p>
+                </div>
+
+                <button class="add-student-button" id="open-student-form">
+                    + Adicionar aluno
+                </button>
+            </div>
+
+            <div id="students-list"></div>
+
+        </section>
+
+        <section class="actions">
+            <h2>Gestão da turma</h2>
+
+            <button onclick="openPlan()">
+                Consultar planta da sala →
+            </button>
+
+            <button class="secondary" onclick="showSuggestions()">
+                Consultar sugestões
+            </button>
+
+            <button class="secondary" onclick="showHistory()">
+                Consultar histórico
+            </button>
+        </section>
+
+    </main>
+
+    <div class="student-modal" id="student-modal">
+        <div class="student-modal-content">
+
+            <button class="close-button" id="close-student-form">×</button>
+
+            <p class="eyebrow">GESTÃO DE ALUNOS</p>
+            <h2>Adicionar aluno</h2>
+            <p class="form-description">Preenche os dados do novo aluno.</p>
+
+            
+<form id="student-form">
+
+    <label for="internal-number">Número interno</label>
+    <input type="number" id="internal-number" required min="1">
+
+    <label for="student-name">Nome completo</label>
+    <input type="text" id="student-name" required>
+
+    <label for="student-average">Média</label>
+    <input type="number" id="student-average"
+        min="0" max="20" step="0.1" required>
+
+    <label for="student-height">Altura (cm)</label>
+    <input type="number" id="student-height"
+        min="1" max="250" required>
+
+    <label>Dificuldades ou necessidades relevantes</label>
+
+    <div class="difficulty-options">
+        <label>
+            <input type="checkbox" name="difficulties" value="Dificuldades de visão">
+            Dificuldades de visão
+        </label>
+
+        <label>
+            <input type="checkbox" name="difficulties" value="Dificuldades de audição">
+            Dificuldades de audição
+        </label>
+
+        <label>
+            <input type="checkbox" name="difficulties" value="Mobilidade reduzida">
+            Mobilidade reduzida
+        </label>
+
+        <label>
+            <input type="checkbox" name="difficulties" value="Outras necessidades">
+            Outras necessidades
+        </label>
+    </div>
+
+    <label for="student-difficulties">Observações adicionais</label>
+    <textarea id="student-difficulties"
+        placeholder="Observações relevantes para a organização da sala..."></textarea>
+
+    <button type="submit" class="save-student-button">
+        Guardar aluno
+    </button>
+
+         </form>
+
+        </div>
+    </div>
+
+    <script src="turma.js"></script>
+
+</body>
+</html>
