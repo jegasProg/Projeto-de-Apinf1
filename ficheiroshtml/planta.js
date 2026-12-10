@@ -53,29 +53,38 @@ let configuracao = {
     door: null
 };
 
-// CARREGAR ALUNOS
+// =====================================
+// CARREGAR ALUNOS REAIS DA TURMA
+// =====================================
 
 try {
     const guardados = JSON.parse(localStorage.getItem(studentsKey));
-    if (Array.isArray(guardados)) alunos = guardados;
+
+    if (Array.isArray(guardados)) {
+        alunos = guardados;
+    }
 } catch {
     alunos = [];
 }
 
-if (alunos.length === 0) {
-    for (let i = 1; i <= 25; i++) {
-        alunos.push({
-            numero: i,
-            nome: `Aluno ${String(i).padStart(2, "0")}`
-        });
-    }
-}
+// Remover os antigos alunos fictícios
+alunos = alunos.filter(aluno =>
+    !/^Aluno \d+$/i.test(String(aluno.nome || ""))
+);
 
+// Atualizar os dados guardados
+localStorage.setItem(studentsKey, JSON.stringify(alunos));
+
+// =====================================
 // CARREGAR ELEMENTOS GUARDADOS
+// =====================================
 
 try {
     const guardados = JSON.parse(localStorage.getItem(layoutKey));
-    if (Array.isArray(guardados)) elementos = guardados;
+
+    if (Array.isArray(guardados)) {
+        elementos = guardados;
+    }
 } catch {
     elementos = [];
 }
@@ -88,7 +97,9 @@ function guardarConfiguracao() {
     localStorage.setItem(configKey, JSON.stringify(configuracao));
 }
 
+// =====================================
 // CRIAR SECRETÁRIAS
+// =====================================
 
 function criarSecretarias() {
     const resultado = [];
@@ -114,8 +125,9 @@ function criarSecretarias() {
     return resultado;
 }
 
+// =====================================
 // POSICIONAR ELEMENTOS NAS PAREDES
-// Todos ficam encostados ao limite da sala.
+// =====================================
 
 function criarElementoParede(tipo, parede) {
     const centro = ROOM / 2;
@@ -132,7 +144,6 @@ function criarElementoParede(tipo, parede) {
     };
 
     if (tipo === "window") {
-        // A janela ocupa toda a extensão da parede.
         if (parede === "top") {
             elemento.x = 0;
             elemento.y = 0;
@@ -229,7 +240,9 @@ function criarElementoParede(tipo, parede) {
     }
 }
 
+// =====================================
 // CONFIGURAÇÃO INICIAL
+// =====================================
 
 function atualizarResumo() {
     document.getElementById("summary-board").textContent =
@@ -316,7 +329,9 @@ document.querySelectorAll(".wall").forEach(parede => {
     });
 });
 
+// =====================================
 // CONSTRUIR SALA
+// =====================================
 
 function construirSala() {
     if (!configuracao.board || !configuracao.door) {
@@ -324,18 +339,15 @@ function construirSala() {
         return;
     }
 
-    // Mostrar a área de edição antes de criar elementos.
     setup.hidden = true;
     editor.hidden = false;
 
-    // Preservar secretárias e alunos.
     const secretarias = elementos.filter(e => e.type === "desk");
 
     elementos = secretarias.length
         ? secretarias
         : criarSecretarias();
 
-    // Criar mesa do professor junto ao quadro.
     const posicoesProfessor = {
         top: { x: 265, y: 55 },
         bottom: { x: 265, y: 520 },
@@ -375,29 +387,40 @@ function construirSala() {
     mostrarAlunos();
 }
 
-// BOTÃO CRIAR SALA
+document.getElementById("create-room")
+    .addEventListener("click", construirSala);
 
-document.getElementById("create-room").addEventListener("click", construirSala);
-
+// =====================================
 // ALTERAR CONFIGURAÇÃO
+// =====================================
 
-document.getElementById("change-room-setup").addEventListener("click", () => {
-    configuracao.board = null;
-    configuracao.door = null;
-    configuracao.windows = [];
+document.getElementById("change-room-setup")
+    .addEventListener("click", () => {
+        configuracao.board = null;
+        configuracao.door = null;
+        configuracao.windows = [];
 
-    tipoConfiguracao = "board";
+        tipoConfiguracao = "board";
 
-    setup.hidden = false;
-    editor.hidden = true;
+        setup.hidden = false;
+        editor.hidden = true;
 
-    atualizarTipoConfiguracao();
-});
+        atualizarTipoConfiguracao();
+    });
 
-// ALUNOS
+// =====================================
+// MOSTRAR ALUNOS
+// =====================================
 
 function mostrarAlunos() {
     studentsPanel.innerHTML = "";
+
+    // Se a turma não tiver alunos
+    if (alunos.length === 0) {
+        studentsPanel.textContent =
+            "Ainda não existem alunos nesta turma. Adiciona alunos na página da turma.";
+        return;
+    }
 
     const ocupados = elementos
         .filter(e => e.type === "desk")
@@ -438,6 +461,10 @@ function mostrarAlunos() {
     });
 }
 
+// =====================================
+// COLOCAR ALUNO NUMA SECRETÁRIA
+// =====================================
+
 function associarAluno(secretaria, numero) {
     const outraSecretaria = elementos.find(
         e => e.type === "desk" && e.studentNumber === numero
@@ -455,7 +482,9 @@ function associarAluno(secretaria, numero) {
     mostrarAlunos();
 }
 
-// LIMITAR POSIÇÃO SEM IMPEDIR QUE OS ELEMENTOS TOQUEM NAS PAREDES
+// =====================================
+// LIMITAR POSIÇÃO DOS ELEMENTOS
+// =====================================
 
 function limitarPosicao(elemento) {
     elemento.x = Math.max(
@@ -469,7 +498,9 @@ function limitarPosicao(elemento) {
     );
 }
 
+// =====================================
 // DESENHAR SALA
+// =====================================
 
 function desenharSala() {
     classroom.innerHTML = "";
@@ -545,7 +576,9 @@ function desenharSala() {
     });
 }
 
-// ARRASTAR ELEMENTOS ATÉ AO LIMITE DA SALA
+// =====================================
+// ARRASTAR ELEMENTOS
+// =====================================
 
 document.addEventListener("pointermove", event => {
     if (!dragData) return;
@@ -570,7 +603,6 @@ document.addEventListener("pointermove", event => {
     elemento.x = dragData.originalX + dx * escalaX;
     elemento.y = dragData.originalY + dy * escalaY;
 
-    // Grelha de 5 px para permitir ajustes mais precisos.
     elemento.x = Math.round(elemento.x / 5) * 5;
     elemento.y = Math.round(elemento.y / 5) * 5;
 
@@ -603,7 +635,9 @@ document.addEventListener("pointerup", () => {
     dragData = null;
 });
 
+// =====================================
 // ADICIONAR ELEMENTOS
+// =====================================
 
 function adicionarElemento(tipo) {
     const tamanho = dimensoes[tipo];
@@ -632,34 +666,42 @@ document.querySelectorAll("[data-add]").forEach(botao => {
     });
 });
 
+// =====================================
 // ELIMINAR ELEMENTO
+// =====================================
 
-document.getElementById("delete-element").addEventListener("click", () => {
-    if (!elementoSelecionado) {
-        alert("Seleciona primeiro um elemento.");
-        return;
-    }
+document.getElementById("delete-element")
+    .addEventListener("click", () => {
+        if (!elementoSelecionado) {
+            alert("Seleciona primeiro um elemento.");
+            return;
+        }
 
-    elementos = elementos.filter(
-        e => e.id !== elementoSelecionado
-    );
+        elementos = elementos.filter(
+            e => e.id !== elementoSelecionado
+        );
 
-    elementoSelecionado = null;
+        elementoSelecionado = null;
 
-    guardarDisposicao();
-    desenharSala();
-    mostrarAlunos();
-});
+        guardarDisposicao();
+        desenharSala();
+        mostrarAlunos();
+    });
 
+// =====================================
 // GUARDAR DISPOSIÇÃO
+// =====================================
 
-document.getElementById("save-layout").addEventListener("click", () => {
-    guardarDisposicao();
-    guardarConfiguracao();
-    alert("Disposição guardada com sucesso!");
-});
+document.getElementById("save-layout")
+    .addEventListener("click", () => {
+        guardarDisposicao();
+        guardarConfiguracao();
+        alert("Disposição guardada com sucesso!");
+    });
 
+// =====================================
 // INICIALIZAÇÃO
+// =====================================
 
 try {
     const guardada = JSON.parse(localStorage.getItem(configKey));
@@ -672,7 +714,6 @@ try {
     ) {
         configuracao = guardada;
 
-        // Atualizar elementos de parede antigos para o novo formato.
         elementos = elementos.filter(e =>
             !["board", "door", "window", "teacher"].includes(e.type)
         );
@@ -683,7 +724,9 @@ try {
         );
 
         configuracao.windows.forEach(parede => {
-            elementos.push(criarElementoParede("window", parede));
+            elementos.push(
+                criarElementoParede("window", parede)
+            );
         });
 
         elementos.push({
@@ -703,11 +746,13 @@ try {
         guardarDisposicao();
         desenharSala();
         mostrarAlunos();
+
     } else {
         setup.hidden = false;
         editor.hidden = true;
         atualizarTipoConfiguracao();
     }
+
 } catch {
     setup.hidden = false;
     editor.hidden = true;
