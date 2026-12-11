@@ -383,3 +383,28 @@ body {
     }
 
 }
+
+
+/* BOTÃO MICROSOFT */
+
+.microsoft-button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+    height: 51px;
+    background: #ffffff;
+    color: #5e5e5e;
+    border: 1px solid #8c8c8c;
+    border-radius: 7px;
+    font-family: "Segoe UI", Inter, sans-serif;
+    font-size: 15px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: 0.2s;
+}
+
+.microsoft-button:hover {
+    background: #f4f6fa;
+    border-color: #5e5e5e;
+}

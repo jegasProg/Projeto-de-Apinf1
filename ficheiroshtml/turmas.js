@@ -1,3 +1,4 @@
+
 const yearsContainer = document.getElementById("years-container");
 
 const modal = document.getElementById("class-modal");
@@ -14,10 +15,10 @@ for (let year = 1; year <= 12; year++) {
 
     if (year <= 4) {
         letters = ["A", "B", "C"];
-    }
+    } 
     else if (year <= 9) {
         letters = ["A", "B", "C", "D", "E"];
-    }
+    } 
     else {
         letters = ["A", "B", "C", "D", "E", "F", "G", "H"];
     }
@@ -70,27 +71,19 @@ document.getElementById("close-modal").addEventListener("click", () => {
 });
 
 // Fechar ao clicar fora da janela
-modal.addEventListener("click", event => {
+modal.addEventListener("click", (event) => {
     if (event.target === modal) {
         modal.classList.remove("active");
     }
 });
 
-// Gerir turma e alunos
-document.getElementById("manage-class").addEventListener("click", () => {
-    window.location.href =
-        `turma.html?turma=${encodeURIComponent(currentClass)}`;
-});
-
-// Consultar planta da sala
+// Botão para consultar a planta
 document.getElementById("view-plan").addEventListener("click", () => {
     window.location.href =
         `planta.html?turma=${encodeURIComponent(currentClass)}`;
 });
 
-// Sugerir alteração
+// Botão para sugerir uma alteração
 document.getElementById("suggest").addEventListener("click", () => {
-    alert(
-        `A funcionalidade de sugestões para a turma ${currentClass} será desenvolvida a seguir.`
-    );
+    alert(`A funcionalidade de sugestões para a turma ${currentClass} será desenvolvida a seguir.`);
 });

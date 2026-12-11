@@ -74,57 +74,20 @@
                 <div class="welcome">
                     <span class="eyebrow">ÁREA DE PROFESSORES</span>
                     <h2>Bem-vindo de volta</h2>
-                    <p>Introduza os seus dados para aceder à plataforma.</p>
+                    <p>Inicie sessão com a sua conta Microsoft da escola para aceder à plataforma.</p>
                 </div>
 
-                <form id="loginForm">
+                <a href="/login/microsoft" class="microsoft-button">
+                    <svg width="21" height="21" viewBox="0 0 21 21" aria-hidden="true">
+                        <rect x="1" y="1" width="9" height="9" fill="#f25022"/>
+                        <rect x="11" y="1" width="9" height="9" fill="#7fba00"/>
+                        <rect x="1" y="11" width="9" height="9" fill="#00a4ef"/>
+                        <rect x="11" y="11" width="9" height="9" fill="#ffb900"/>
+                    </svg>
+                    Iniciar sessão com a Microsoft
+                </a>
 
-                    <div class="input-group">
-                        <label for="email">E-mail institucional</label>
-                        <input
-                            type="email"
-                            id="email"
-                            placeholder="nome@escola.pt"
-                            required
-                        >
-                    </div>
-
-                    <div class="input-group">
-                        <label for="password">Palavra-passe</label>
-
-                        <div class="password-wrapper">
-                            <input
-                                type="password"
-                                id="password"
-                                placeholder="Introduza a sua palavra-passe"
-                                required
-                            >
-
-                            <button type="button" id="togglePassword">
-                                Mostrar
-                            </button>
-                        </div>
-                    </div>
-
-                    <div class="form-options">
-                        <label class="remember">
-                            <input type="checkbox" id="remember">
-                            <span>Manter sessão iniciada</span>
-                        </label>
-
-                        <a href="#" class="forgot-password">
-                            Esqueceu-se da palavra-passe?
-                        </a>
-                    </div>
-
-                    <button type="submit" class="login-button">
-                        Iniciar sessão
-                        <span>→</span>
-                    </button>
-
-                    <p id="message" class="message" aria-live="polite"></p>
-
-                </form>
+                <p id="message" class="message" aria-live="polite"></p>
 
                 <div class="login-footer">
                     Problemas no acesso?
@@ -137,7 +100,15 @@
 
     </main>
 
-    <script src="script.js"></script>
+    <script>
+        const erros = {
+            config: "O login Microsoft ainda não está configurado no servidor.",
+            login: "Não foi possível iniciar sessão com a Microsoft. Tenta novamente.",
+            sessao: "A sessão expirou. Tenta novamente."
+        };
+        const erro = new URLSearchParams(location.search).get("erro");
+        if (erro) document.getElementById("message").textContent = erros[erro] || erros.login;
+    </script>
 
 </body>
 </html>
