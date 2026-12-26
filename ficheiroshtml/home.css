@@ -626,3 +626,10 @@ button {
     }
 
 }
+
+/* Menu sempre visível, mesmo ao descer a página */
+.sidebar { position: fixed; top: 0; bottom: 0; left: 0; min-height: 0; overflow-y: auto; }
+.main-content { margin-left: 255px; }
+
+@media (max-width: 1100px) { .main-content { margin-left: 220px; } }
+@media (max-width: 650px) { .main-content { margin-left: 0; } }

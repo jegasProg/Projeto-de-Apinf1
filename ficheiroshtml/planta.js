@@ -36,7 +36,7 @@ function enviar(metodo, url, corpo) {
 
 function simbolos(a) {
     return (a.miopia ? "👓" : "") + (a.audicao ? "👂" : "") +
-           (a.nee ? "⭐" : "") + (a.conversador ? "💬" : "");
+           (a.conversador ? "💬" : "");
 }
 
 // ---------------------------------------------------------- lista de alunos
@@ -76,7 +76,6 @@ $("aluno-form").addEventListener("submit", async (e) => {
             altura: $("altura").value,
             miopia: $("miopia").checked,
             audicao: $("audicao").checked,
-            nee: $("nee").checked,
             conversador: $("conversador").checked
         });
         e.target.reset();
@@ -95,7 +94,7 @@ $("exemplo").addEventListener("click", async () => {
             turma, nome: nomes[i],
             media: 100 + i * 12,
             altura: 1.5 + (i % 4) * 0.08,
-            miopia: i === 2, audicao: i === 5, nee: i === 3,
+            miopia: i === 2, audicao: i === 5,
             conversador: i % 3 === 0
         });
     }
@@ -107,22 +106,62 @@ $("exemplo").addEventListener("click", async () => {
 });
 
 // ------------------------------------------------------------ gerar planta
+let plantaAnterior = "";
+
 $("gerar").addEventListener("click", async () => {
     $("feedback").textContent = "";
     try {
-        const dados = await enviar("POST", "/api/gerar_planta", {
-            turma,
-            porta: $("porta").value,
-            janelas: $("janelas").value
-        });
+        const pedido = { turma };
+        // Pede outra vez se sair uma planta igual à anterior
+        let dados, atual;
+        for (let tentativa = 0; tentativa < 10; tentativa++) {
+            dados = await enviar("POST", "/api/gerar_planta", pedido);
+            atual = JSON.stringify(dados.planta);
+            if (atual !== plantaAnterior) break;
+        }
+        const repetida = atual === plantaAnterior;
+        plantaAnterior = atual;
         desenharPlanta(dados.planta);
+        if (repetida) {
+            $("feedback").textContent = "O servidor devolveu a mesma planta. Substitui o ger_planta.py e reinicia o main.py.";
+        }
+        $("gerar").textContent = "Gerar outra opção";
     } catch (erro) {
         $("planta-area").hidden = true;
         $("feedback").textContent = erro.message;
     }
 });
 
+let plantaNoEcra = null;
+
+function marcarGuardada(guardada) {
+    $("guardar").disabled = guardada;
+    $("guardar").textContent = guardada ? "Planta guardada ✓" : "Guardar planta";
+}
+
+$("guardar").addEventListener("click", async () => {
+    try {
+        await enviar("POST", "/api/plantas", { turma, planta: plantaNoEcra });
+        marcarGuardada(true);
+        $("feedback").textContent = "";
+    } catch (erro) {
+        $("feedback").textContent = erro.message;
+    }
+});
+
+// Ao abrir a turma, mostra a última planta guardada
+api("/api/plantas").then((plantas) => {
+    const guardada = plantas.find((p) => p.turma === turma);
+    if (guardada && !plantaNoEcra) {
+        desenharPlanta(guardada.planta);
+        plantaAnterior = JSON.stringify(guardada.planta);
+        marcarGuardada(true);
+    }
+}).catch((e) => erroForm(e.message));
+
 function desenharPlanta(planta) {
+    plantaNoEcra = planta;
+    marcarGuardada(false);
     const sala = $("room");
     sala.innerHTML = "";
 
@@ -135,7 +174,6 @@ function desenharPlanta(planta) {
                 lugar.classList.add("empty");
                 lugar.textContent = "—";
             } else {
-                if (aluno.nee) lugar.classList.add("nee");
                 const nome = document.createElement("strong");
                 nome.textContent = aluno.nome;
                 const extra = document.createElement("span");

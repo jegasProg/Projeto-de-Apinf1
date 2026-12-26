@@ -1,4 +1,5 @@
 from flask import Flask, request, jsonify, send_from_directory, session, redirect
+import json
 import os
 import sqlite3
 from urllib.parse import urlencode
@@ -12,7 +13,7 @@ except ImportError:
     print("AVISO: falta instalar o python-dotenv (pip3 install python-dotenv). "
           "O ficheiro .env NÃO foi lido.")
 
-from ger_planta import Aluno, gerar_planta, PORTAS, JANELAS
+from ger_planta import Aluno, gerar_planta
 
 DB = "bancoDADOS.db"
 
@@ -68,11 +69,26 @@ def criar_tabela():
         "miopia": "INTEGER NOT NULL DEFAULT 0",
         "conversador": "INTEGER NOT NULL DEFAULT 0",
         "audicao": "INTEGER NOT NULL DEFAULT 0",
-        "nee": "INTEGER NOT NULL DEFAULT 0",
     }
     for nome, definicao in novas.items():
         if nome not in existentes:
             conexao.execute(f"ALTER TABLE alunos ADD COLUMN {nome} {definicao}")
+    # Todas as plantas guardadas (cada gravação é uma entrada nova)
+    ja_existe = conexao.execute(
+        "SELECT 1 FROM sqlite_master WHERE name = 'historico_plantas'").fetchone()
+    conexao.execute("""CREATE TABLE IF NOT EXISTS historico_plantas (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        turma TEXT NOT NULL,
+        planta TEXT NOT NULL,
+        guardada_em TEXT NOT NULL,
+        guardada_por TEXT NOT NULL
+    )""")
+    # Na primeira vez, traz as plantas que já estavam guardadas
+    antiga = conexao.execute("SELECT 1 FROM sqlite_master WHERE name = 'plantas'").fetchone()
+    if antiga and not ja_existe:
+        conexao.execute("""INSERT INTO historico_plantas (turma, planta, guardada_em, guardada_por)
+                           SELECT turma, planta, guardada_em, guardada_por
+                           FROM plantas ORDER BY guardada_em""")
     conexao.commit()
     conexao.close()
 
@@ -85,7 +101,7 @@ def linha_para_dict(l):
         "id": l["numero_interno"], "nome": l["nome"], "media": l["media"],
         "altura": l["altura"], "dificuldades": l["dificuldades"] or "",
         "miopia": bool(l["miopia"]), "conversador": bool(l["conversador"]),
-        "audicao": bool(l["audicao"]), "nee": bool(l["nee"]),
+        "audicao": bool(l["audicao"]),
     }
 
 
@@ -180,11 +196,11 @@ def adicionar_aluno():
     conexao = ligar_bd()
     conexao.execute(
         """INSERT INTO alunos
-           (nome, media, altura, dificuldades, turma, miopia, conversador, audicao, nee)
-           VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)""",
+           (nome, media, altura, dificuldades, turma, miopia, conversador, audicao)
+           VALUES (?, ?, ?, ?, ?, ?, ?, ?)""",
         (nome, media, altura, str(d.get("dificuldades", "")), turma,
          int(bool(d.get("miopia"))), int(bool(d.get("conversador"))),
-         int(bool(d.get("audicao"))), int(bool(d.get("nee")))))
+         int(bool(d.get("audicao")))))
     conexao.commit()
     conexao.close()
     return jsonify(ok=True), 201
@@ -203,10 +219,6 @@ def remover_aluno(aluno_id):
 def api_gerar_planta():
     d = request.get_json(silent=True) or {}
     turma = str(d.get("turma", "")).strip()
-    porta = d.get("porta", PORTAS[0])
-    janelas = d.get("janelas", JANELAS[0])
-    if porta not in PORTAS or janelas not in JANELAS:
-        return jsonify(erro="Posição de porta/janelas inválida."), 400
 
     conexao = ligar_bd()
     linhas = conexao.execute("SELECT * FROM alunos WHERE turma = ?", (turma,)).fetchall()
@@ -215,14 +227,44 @@ def api_gerar_planta():
         return jsonify(erro="Esta turma ainda não tem alunos."), 400
 
     alunos = [Aluno(l["nome"], l["media"], bool(l["miopia"]), bool(l["conversador"]),
-                    l["altura"], bool(l["audicao"]), bool(l["nee"])) for l in linhas]
-    planta = gerar_planta(alunos, porta, janelas)
+                    l["altura"], bool(l["audicao"])) for l in linhas]
+    planta = gerar_planta(alunos)
 
     return jsonify(planta=[
         [None if a is None else {
             "nome": a.nome, "miopia": a.miopia, "conversador": a.conversador,
-            "audicao": a.audicao, "nee": a.nee}
+            "audicao": a.audicao}
          for a in fila] for fila in planta])
+
+
+@app.route("/api/plantas", methods=["GET"])
+def listar_plantas():
+    conexao = ligar_bd()
+    linhas = conexao.execute("SELECT * FROM historico_plantas ORDER BY id DESC").fetchall()
+    conexao.close()
+    return jsonify([{**dict(l), "planta": json.loads(l["planta"])} for l in linhas])
+
+
+@app.route("/api/plantas", methods=["POST"])
+def guardar_planta():
+    d = request.get_json(silent=True) or {}
+    turma = str(d.get("turma", "")).strip()
+    planta = d.get("planta")
+    valida = (isinstance(planta, list) and planta and all(
+        isinstance(fila, list) and len(fila) == 6 and all(
+            a is None or (isinstance(a, dict) and isinstance(a.get("nome"), str))
+            for a in fila) for fila in planta))
+    if not turma or not valida:
+        return jsonify(erro="Planta inválida."), 400
+
+    conexao = ligar_bd()
+    conexao.execute(
+        """INSERT INTO historico_plantas (turma, planta, guardada_em, guardada_por)
+           VALUES (?, ?, datetime('now'), ?)""",
+        (turma, json.dumps(planta), session["user"].get("nome", "")))
+    conexao.commit()
+    conexao.close()
+    return jsonify(ok=True)
 
 
 if __name__ == "__main__":
