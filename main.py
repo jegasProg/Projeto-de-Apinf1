@@ -172,8 +172,8 @@ def adicionar_aluno():
         return jsonify(erro="Dados inválidos."), 400
     if not nome or not turma:
         return jsonify(erro="Indique o nome e a turma."), 400
-    if not 0 <= media <= 200:
-        return jsonify(erro="A média deve estar entre 0 e 200."), 400
+    if not (0 <= media <= 200 and media.is_integer()):
+        return jsonify(erro="A média deve ser um número inteiro de 0 a 200 (ex.: 19,5 valores = 195)."), 400
     if not 0 < altura <= 2.5:
         return jsonify(erro="A altura deve estar entre 0 e 2,5 metros."), 400
 
