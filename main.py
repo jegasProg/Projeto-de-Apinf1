@@ -89,6 +89,31 @@ def criar_tabela():
         conexao.execute("""INSERT INTO historico_plantas (turma, planta, guardada_em, guardada_por)
                            SELECT turma, planta, guardada_em, guardada_por
                            FROM plantas ORDER BY guardada_em""")
+    conexao.execute("""CREATE TABLE IF NOT EXISTS sugestoes (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        turma TEXT NOT NULL,
+        planta TEXT NOT NULL,
+        comentario TEXT NOT NULL,
+        autor TEXT NOT NULL,
+        autor_id TEXT NOT NULL,
+        criada_em TEXT NOT NULL,
+        estado TEXT NOT NULL DEFAULT 'pendente',
+        decidida_por TEXT NOT NULL DEFAULT ''
+    )""")
+    conexao.execute("""CREATE TABLE IF NOT EXISTS direcoes (
+        utilizador TEXT NOT NULL,
+        turma TEXT NOT NULL,
+        PRIMARY KEY (utilizador, turma)
+    )""")
+    # Cada turma só pode ter um diretor
+    if "nome" not in {c["name"] for c in conexao.execute("PRAGMA table_info(direcoes)")}:
+        conexao.execute("ALTER TABLE direcoes ADD COLUMN nome TEXT NOT NULL DEFAULT ''")
+    conexao.execute("""DELETE FROM direcoes WHERE rowid NOT IN
+                       (SELECT MIN(rowid) FROM direcoes GROUP BY turma)""")
+    conexao.execute("CREATE UNIQUE INDEX IF NOT EXISTS um_diretor ON direcoes (turma)")
+    # Limpa sugestões que já tinham sido retiradas pelo próprio autor
+    conexao.execute("""DELETE FROM sugestoes WHERE estado = 'aceite'
+                       OR (estado = 'recusada' AND decidida_por = autor)""")
     conexao.commit()
     conexao.close()
 
@@ -126,7 +151,8 @@ def proteger():
 def login_microsoft():
     if not MS_CLIENT_ID or not MS_CLIENT_SECRET:
         return redirect("/?erro=config")
-    flow = app_msal().initiate_auth_code_flow(MS_SCOPES, redirect_uri=MS_REDIRECT_URI)
+    flow = app_msal().initiate_auth_code_flow(
+        MS_SCOPES, redirect_uri=MS_REDIRECT_URI, prompt="select_account")
     FLOWS[flow["state"]] = flow
     return redirect(flow["auth_uri"])
 
@@ -237,6 +263,95 @@ def api_gerar_planta():
          for a in fila] for fila in planta])
 
 
+def planta_valida(planta):
+    return bool(isinstance(planta, list) and planta and all(
+        isinstance(fila, list) and len(fila) == 6 and all(
+            a is None or (isinstance(a, dict) and isinstance(a.get("nome"), str))
+            for a in fila) for fila in planta))
+
+
+def eu():
+    u = session["user"]
+    return (u.get("email") or u.get("nome", "")).lower()
+
+
+@app.route("/api/sugestoes", methods=["GET"])
+def listar_sugestoes():
+    conexao = ligar_bd()
+    linhas = conexao.execute(
+        "SELECT * FROM sugestoes ORDER BY estado = 'pendente' DESC, id DESC").fetchall()
+    diretor_de = {l["turma"] for l in conexao.execute(
+        "SELECT turma FROM direcoes WHERE utilizador = ?", (eu(),))}
+    conexao.close()
+    lista = []
+    for l in linhas:
+        s = dict(l)
+        s["sou_diretor"] = s["turma"] in diretor_de
+        s["minha"] = s.pop("autor_id") == eu()
+        s["planta"] = json.loads(s["planta"])
+        lista.append(s)
+    return jsonify(lista)
+
+
+@app.route("/api/sugestoes", methods=["POST"])
+def criar_sugestao():
+    d = request.get_json(silent=True) or {}
+    turma = str(d.get("turma", "")).strip()
+    planta = d.get("planta")
+    if not turma or not planta_valida(planta):
+        return jsonify(erro="Planta inválida."), 400
+    conexao = ligar_bd()
+    conexao.execute(
+        """INSERT INTO sugestoes (turma, planta, comentario, autor, autor_id, criada_em)
+           VALUES (?, ?, ?, ?, ?, datetime('now'))""",
+        (turma, json.dumps(planta), str(d.get("comentario", "")).strip()[:300],
+         session["user"].get("nome", ""), eu()))
+    conexao.commit()
+    conexao.close()
+    return jsonify(ok=True), 201
+
+
+@app.route("/api/sugestoes/<int:sugestao_id>/<any(aceitar, recusar):acao>", methods=["POST"])
+def decidir_sugestao(sugestao_id, acao):
+    conexao = ligar_bd()
+    try:
+        s = conexao.execute("SELECT * FROM sugestoes WHERE id = ?", (sugestao_id,)).fetchone()
+        if not s:
+            return jsonify(erro="Sugestão não encontrada."), 404
+        # O autor retira a sua sugestão: é apagada
+        if acao == "recusar" and s["autor_id"] == eu():
+            apagou = conexao.execute(
+                "DELETE FROM sugestoes WHERE id = ? AND estado = 'pendente'", (sugestao_id,)).rowcount
+            conexao.commit()
+            if not apagou:
+                return jsonify(erro="Esta sugestão já foi decidida."), 409
+            return jsonify(ok=True)
+        # O diretor de turma decide todas (incluindo as suas)
+        if not sou_diretor(conexao, s["turma"]):
+            return jsonify(erro="Só o diretor de turma pode decidir esta sugestão."), 403
+        nome = session["user"].get("nome", "")
+        mudou = conexao.execute(
+            "UPDATE sugestoes SET estado = ?, decidida_por = ? WHERE id = ? AND estado = 'pendente'",
+            ("aceite" if acao == "aceitar" else "recusada", nome, sugestao_id)).rowcount
+        if not mudou:
+            return jsonify(erro="Esta sugestão já foi decidida."), 409
+        if acao == "aceitar":   # passa a ser a planta atual da turma
+            conexao.execute(
+                """INSERT INTO historico_plantas (turma, planta, guardada_em, guardada_por)
+                   VALUES (?, ?, datetime('now'), ?)""", (s["turma"], s["planta"], nome))
+            # já está no histórico: sai da lista de sugestões
+            conexao.execute("DELETE FROM sugestoes WHERE id = ?", (sugestao_id,))
+        conexao.commit()
+        return jsonify(ok=True)
+    finally:
+        conexao.close()
+
+
+def sou_diretor(conexao, turma):
+    return conexao.execute("SELECT 1 FROM direcoes WHERE turma = ? AND utilizador = ?",
+                           (turma, eu())).fetchone() is not None
+
+
 @app.route("/api/plantas", methods=["GET"])
 def listar_plantas():
     conexao = ligar_bd()
@@ -250,20 +365,50 @@ def guardar_planta():
     d = request.get_json(silent=True) or {}
     turma = str(d.get("turma", "")).strip()
     planta = d.get("planta")
-    valida = (isinstance(planta, list) and planta and all(
-        isinstance(fila, list) and len(fila) == 6 and all(
-            a is None or (isinstance(a, dict) and isinstance(a.get("nome"), str))
-            for a in fila) for fila in planta))
+    valida = planta_valida(planta)
     if not turma or not valida:
         return jsonify(erro="Planta inválida."), 400
 
     conexao = ligar_bd()
+    if not sou_diretor(conexao, turma):
+        conexao.close()
+        return jsonify(erro="Só o diretor de turma pode guardar. Envie uma sugestão."), 403
     conexao.execute(
         """INSERT INTO historico_plantas (turma, planta, guardada_em, guardada_por)
            VALUES (?, ?, datetime('now'), ?)""",
         (turma, json.dumps(planta), session["user"].get("nome", "")))
     conexao.commit()
     conexao.close()
+    return jsonify(ok=True)
+
+
+@app.route("/api/direcoes", methods=["GET"])
+def listar_direcoes():
+    conexao = ligar_bd()
+    linhas = conexao.execute("SELECT * FROM direcoes").fetchall()
+    conexao.close()
+    return jsonify(
+        minhas=[l["turma"] for l in linhas if l["utilizador"] == eu()],
+        ocupadas={l["turma"]: l["nome"] or l["utilizador"]
+                  for l in linhas if l["utilizador"] != eu()})
+
+
+@app.route("/api/direcoes", methods=["POST"])
+def guardar_direcoes():
+    turmas = (request.get_json(silent=True) or {}).get("turmas")
+    if not isinstance(turmas, list) or not all(isinstance(t, str) and 0 < len(t) <= 20 for t in turmas):
+        return jsonify(erro="Dados inválidos."), 400
+    conexao = ligar_bd()
+    try:
+        conexao.execute("DELETE FROM direcoes WHERE utilizador = ?", (eu(),))
+        conexao.executemany(
+            "INSERT INTO direcoes (utilizador, turma, nome) VALUES (?, ?, ?)",
+            [(eu(), t, session["user"].get("nome", "")) for t in set(turmas)])
+        conexao.commit()
+    except sqlite3.IntegrityError:
+        return jsonify(erro="Uma dessas turmas já tem diretor. Atualize a página."), 409
+    finally:
+        conexao.close()
     return jsonify(ok=True)
 
 

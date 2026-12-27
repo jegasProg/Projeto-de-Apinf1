@@ -60,3 +60,42 @@ fetch("/api/me")
             .forEach(function (e) { e.textContent = iniciais; });
     })
     .catch(function () {});
+
+
+// Número real de sugestões pendentes
+fetch("/api/sugestoes").then((r) => r.json()).then((lista) => {
+    const n = lista.filter((s) => s.estado === "pendente").length;
+    document.querySelectorAll(".sidebar .notification").forEach((e) => {
+        e.textContent = n;
+        e.hidden = n === 0;
+    });
+    const cartao = document.querySelector(".stat-icon.orange");
+    if (cartao) cartao.closest(".stat-card").querySelector("h2").textContent = n;
+}).catch(() => {});
+
+// Alteração mais recente: a última planta guardada
+document.getElementById("recente").addEventListener("click", function () {
+    window.location.href = "historico.html";
+});
+
+fetch("/api/plantas")
+    .then(function (r) {
+        if (!r.ok) throw new Error();
+        return r.json();
+    })
+    .then(function (plantas) {
+        const info = document.getElementById("recenteInfo");
+        if (!plantas.length) {
+            info.textContent = "Ainda não há plantas guardadas";
+            return;
+        }
+        const p = plantas[0];   // vêm da mais recente para a mais antiga
+        const data = new Date(p.guardada_em.replace(" ", "T") + "Z")
+            .toLocaleString("pt-PT", { dateStyle: "short", timeStyle: "short" });
+        document.getElementById("recenteTurma").textContent = p.turma;
+        info.textContent = "Planta guardada em " + data +
+            (p.guardada_por ? " por " + p.guardada_por : "");
+    })
+    .catch(function () {
+        document.getElementById("recenteInfo").textContent = "Não foi possível carregar";
+    });

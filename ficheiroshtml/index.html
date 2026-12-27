@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="pt-PT">
 <head>
@@ -5,77 +6,45 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>ClassPlan | Iniciar sessão</title>
     <link rel="stylesheet" href="style.css">
+    <style>
+        .brand-panel { align-items: center; justify-content: center; gap: 36px; }
+        .brand-title { font-size: clamp(48px, 7vw, 100px); letter-spacing: -3px; z-index: 1; }
+        .brand-image { width: 100%; max-width: 340px; height: auto; z-index: 1; }
+    </style>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 </head>
-
+ 
 <body>
-
+ 
     <main class="login-container">
-
+ 
         <!-- PAINEL ESQUERDO -->
         <section class="brand-panel">
-
-            <div class="brand">
-                <div class="brand-icon">CP</div>
-                <span>ClassPlan</span>
-            </div>
-
-            <div class="brand-content">
-                <span class="eyebrow">GESTÃO INTELIGENTE DE TURMAS</span>
-
-               <h1>Cada aluno no lugar certo.<br>
-                   Cada professor em <span>sintonia.</span>
-                </h1>
-
-                <p>
-                    Organize, visualize e partilhe plantas de sala de aula.
-                    Uma plataforma que aproxima professores e facilita
-                    a organização de cada turma.
-                </p>
-
-                <div class="feature-list">
-                    <div class="feature">
-                        <span class="feature-check">✓</span>
-                        Organização simples das turmas
-                    </div>
-
-                    <div class="feature">
-                        <span class="feature-check">✓</span>
-                        Colaboração entre professores
-                    </div>
-
-                    <div class="feature">
-                        <span class="feature-check">✓</span>
-                        Histórico de alterações
-                    </div>
-                </div>
-            </div>
-
-            <div class="brand-footer">
-                © 2026 ClassPlan. Todos os direitos reservados.
-            </div>
-
+ 
+            <h1 class="brand-title">ClassPlan</h1>
+            <img class="brand-image" src="sala.svg?v=5" alt="Símbolo do ClassPlan">
+ 
         </section>
-
-
+ 
+ 
         <!-- PAINEL DIREITO -->
         <section class="form-panel">
-
+ 
             <div class="login-box">
-
+ 
                 <div class="mobile-brand">
                     <div class="brand-icon">CP</div>
                     <span>ClassPlan</span>
                 </div>
-
+ 
                 <div class="welcome">
                     <span class="eyebrow">ÁREA DE PROFESSORES</span>
                     <h2>Bem-vindo de volta</h2>
                     <p>Inicie sessão com a sua conta Microsoft da escola para aceder à plataforma.</p>
                 </div>
-
+ 
                 <a href="/login/microsoft" class="microsoft-button">
                     <svg width="21" height="21" viewBox="0 0 21 21" aria-hidden="true">
                         <rect x="1" y="1" width="9" height="9" fill="#f25022"/>
@@ -85,20 +54,20 @@
                     </svg>
                     Iniciar sessão com a Microsoft
                 </a>
-
+ 
                 <p id="message" class="message" aria-live="polite"></p>
-
+ 
                 <div class="login-footer">
                     Problemas no acesso?
                     <a href="mailto:suporte@escola.pt">Contacte o administrador</a>
                 </div>
-
+ 
             </div>
-
+ 
         </section>
-
+ 
     </main>
-
+ 
     <script>
         const erros = {
             config: "O login Microsoft ainda não está configurado no servidor.",
@@ -108,6 +77,6 @@
         const erro = new URLSearchParams(location.search).get("erro");
         if (erro) document.getElementById("message").textContent = erros[erro] || erros.login;
     </script>
-
+ 
 </body>
 </html>

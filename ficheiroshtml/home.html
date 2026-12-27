@@ -23,7 +23,7 @@
         <aside class="sidebar">
 
             <div class="sidebar-brand">
-                <div class="brand-icon">CP</div>
+                <img src="chapeu.svg" alt="" style="width: 46px; height: 38px">
                 <span>ClassPlan</span>
             </div>
 
@@ -42,10 +42,10 @@
                         Turmas
                     </a>
 
-                    <a href="#" class="nav-link">
+                    <a href="sugestoes.html" class="nav-link">
                         <span class="nav-icon">✉</span>
                         Sugestões
-                        <span class="notification">3</span>
+                        <span class="notification" hidden></span>
                     </a>
 
                     <a href="historico.html" class="nav-link">
@@ -60,7 +60,7 @@
 
                 <span class="section-label">PREFERÊNCIAS</span>
 
-                <a href="#" class="nav-link">
+                <a href="definicoes.html" class="nav-link">
                     <span class="nav-icon">⚙</span>
                     Definições
                 </a>
@@ -155,14 +155,14 @@
                     </div>
 
 
-                    <div class="stat-card">
+                    <div class="stat-card" id="recente" style="cursor: pointer">
                         <div class="stat-top">
-                            <span>Alterações recentes</span>
+                            <span>Alteração mais recente</span>
                             <div class="stat-icon green">↗</div>
                         </div>
 
-                        <h2>8</h2>
-                        <p>Atualizações realizadas</p>
+                        <h2 id="recenteTurma">—</h2>
+                        <p id="recenteInfo">A carregar…</p>
                     </div>
 
                 </section>

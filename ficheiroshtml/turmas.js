@@ -85,5 +85,6 @@ document.getElementById("view-plan").addEventListener("click", () => {
 
 // Botão para sugerir uma alteração
 document.getElementById("suggest").addEventListener("click", () => {
-    alert(`A funcionalidade de sugestões para a turma ${currentClass} será desenvolvida a seguir.`);
+    window.location.href =
+        `planta.html?turma=${encodeURIComponent(currentClass)}`;
 });

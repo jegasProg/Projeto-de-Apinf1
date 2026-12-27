@@ -1,8 +1,9 @@
+// Menu lateral das páginas interiores (igual ao do home.html)
 (function () {
     const menu = `<aside class="sidebar">
 
             <div class="sidebar-brand">
-                <div class="brand-icon">CP</div>
+                <img src="chapeu.svg" alt="" style="width: 46px; height: 38px">
                 <span>ClassPlan</span>
             </div>
 
@@ -21,10 +22,10 @@
                         Turmas
                     </a>
 
-                    <a href="#" class="nav-link">
+                    <a href="sugestoes.html" class="nav-link">
                         <span class="nav-icon">✉</span>
                         Sugestões
-                        <span class="notification">3</span>
+                        <span class="notification" hidden></span>
                     </a>
 
                     <a href="historico.html" class="nav-link">
@@ -39,7 +40,7 @@
 
                 <span class="section-label">PREFERÊNCIAS</span>
 
-                <a href="#" class="nav-link">
+                <a href="definicoes.html" class="nav-link">
                     <span class="nav-icon">⚙</span>
                     Definições
                 </a>
@@ -72,11 +73,23 @@
     // Marcar a página atual
     const atual = document.body.dataset.menu;
     const links = Array.from(document.querySelectorAll(".sidebar .nav-link"));
-    const ativo = links.find((l) => l.textContent.trim().endsWith(atual));
+    const ativo = links.find((l) => l.textContent.includes(atual));
     if (ativo) ativo.classList.add("active");
 
     document.getElementById("sidebarLogout")
         .addEventListener("click", () => { location.href = "/logout"; });
+
+
+    // Número real de sugestões pendentes
+    fetch("/api/sugestoes").then((r) => r.json()).then((lista) => {
+        const n = lista.filter((s) => s.estado === "pendente").length;
+        document.querySelectorAll(".sidebar .notification").forEach((e) => {
+            e.textContent = n;
+            e.hidden = n === 0;
+        });
+        const cartao = document.querySelector(".stat-icon.orange");
+        if (cartao) cartao.closest(".stat-card").querySelector("h2").textContent = n;
+    }).catch(() => {});
 
     fetch("/api/me").then((r) => r.json()).then((u) => {
         if (!u.nome) return;

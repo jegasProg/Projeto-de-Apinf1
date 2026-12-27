@@ -1,0 +1,43 @@
+<!DOCTYPE html>
+<html lang="pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Definições | ClassPlan</title>
+    <link rel="stylesheet" href="turmas.css">
+    <link rel="stylesheet" href="planta.css">
+    <link rel="stylesheet" href="sidebar.css">
+</head>
+<body data-menu="Definições">
+    <header class="topbar">
+        <a href="home.html" class="logo">Class<span>Plan</span></a>
+        <a href="home.html" class="back-link">← Voltar ao início</a>
+    </header>
+
+    <main class="container">
+        <section class="page-heading">
+            <p class="eyebrow">DEFINIÇÕES</p>
+            <h1>A minha conta</h1>
+            <p>Gere a tua sessão e as tuas direções de turma.</p>
+        </section>
+
+        <section class="card">
+            <h2 class="year-title" id="nome">Utilizador</h2>
+            <p class="legend" id="email"></p>
+            <a class="secondary-button" href="/logout" style="display:inline-block; width:auto; padding:12px 22px; text-decoration:none">Terminar sessão</a>
+        </section>
+
+        <section class="card">
+            <h2 class="year-title">Direções de turma</h2>
+            <p class="legend">Assinala as turmas de que és diretor(a) de turma.</p>
+            <p id="minhas" style="margin: 14px 0"></p>
+            <div id="turmas"></div>
+            <button class="action-button" id="guardar" style="width:auto; padding:12px 28px">Guardar</button>
+            <p class="feedback" id="feedback" aria-live="polite" style="margin-top:12px"></p>
+        </section>
+    </main>
+
+    <script src="sidebar.js"></script>
+    <script src="definicoes.js"></script>
+</body>
+</html>

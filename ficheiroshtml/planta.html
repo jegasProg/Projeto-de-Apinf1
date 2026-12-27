@@ -3,50 +3,69 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>As minhas turmas | ClassPlan</title>
+    <title>Planta da sala | ClassPlan</title>
     <link rel="stylesheet" href="turmas.css">
+    <link rel="stylesheet" href="planta.css?v=6">
     <link rel="stylesheet" href="sidebar.css">
 </head>
 <body data-menu="Turmas">
 
     <header class="topbar">
         <a href="home.html" class="logo">Class<span>Plan</span></a>
-        <a href="home.html" class="back-link">← Voltar ao início</a>
+        <span><a href="historico.html" class="back-link">Histórico</a> &nbsp; <a href="turmas.html" class="back-link">← Voltar às turmas</a></span>
     </header>
 
     <main class="container">
 
         <section class="page-heading">
-            <p class="eyebrow">GESTÃO ESCOLAR</p>
-            <h1>As minhas turmas</h1>
-            <p>Seleciona um ano de escolaridade e escolhe a turma que pretendes consultar.</p>
+            <p class="eyebrow">PLANTA DA SALA</p>
+            <h1 id="turma"></h1>
+            <p>Gera a planta da sala automaticamente.</p>
         </section>
 
-        <div id="years-container"></div>
+        <section class="card controls">
+            <button class="action-button" id="gerar">Gerar planta</button>
+        </section>
 
-        <p class="total" id="total-classes"></p>
+        <p class="feedback" id="feedback" aria-live="polite"></p>
+
+        <section class="card" id="planta-area" hidden>
+            <div class="board">Quadro</div>
+            <div class="room" id="room"></div>
+            <p class="legend">Arrasta um aluno para outro lugar (ou clica no aluno e depois no destino).</p>
+            <p class="legend">
+                👓 Miopia · 👂 Audição · 💬 Conversador
+            </p>
+            <button class="action-button" id="guardar">Guardar planta</button>
+            <div class="controls" style="margin-top: 14px">
+                <input id="comentario" maxlength="300" placeholder="Motivo da sugestão (opcional)"
+                       style="flex: 1; min-width: 200px; height: 42px; padding: 0 12px; border: 1px solid #dce2eb; border-radius: 8px">
+                <button class="secondary-button" id="sugerir" style="width: auto; margin: 0; padding: 0 22px; height: 42px">Sugerir alteração</button>
+            </div>
+        </section>
+
+        <section class="card">
+            <h2 class="year-title">Alunos da turma (<span id="count">0</span>)</h2>
+
+            <form id="aluno-form" class="aluno-form">
+                <input id="nome" placeholder="Nome" required>
+                <input id="media" type="number" step="1" min="0" max="200" placeholder="Média (0-200)" required>
+                <input id="altura" type="number" step="0.01" min="0.5" max="2.5" placeholder="Altura (m)" required>
+                <label><input type="checkbox" id="miopia"> Miopia</label>
+                <label><input type="checkbox" id="audicao"> Audição</label>
+                <label><input type="checkbox" id="conversador"> Conversador</label>
+                <button class="action-button" type="submit">Adicionar aluno</button>
+            </form>
+
+            <p class="feedback" id="form-feedback" aria-live="polite"></p>
+
+            <ul class="aluno-list" id="lista"></ul>
+            <button class="secondary-button" id="exemplo">Adicionar alunos de exemplo</button>
+        </section>
 
     </main>
 
-    <!-- Janela que aparece quando clicas numa turma -->
-    <div class="modal" id="class-modal">
-        <div class="modal-content">
-            <button class="close-button" id="close-modal">×</button>
-            <p class="eyebrow">TURMA SELECIONADA</p>
-            <h2 id="selected-class"></h2>
-            <p>O que pretendes fazer?</p>
-
-            <button class="action-button" id="view-plan">
-                Consultar planta da sala
-            </button>
-
-            <button class="secondary-button" id="suggest">
-                Sugerir alteração
-            </button>
-        </div>
-    </div>
-
     <script src="sidebar.js"></script>
-    <script src="turmas.js"></script>
+    <script src="planta.js?v=8"></script>
 </body>
 </html>

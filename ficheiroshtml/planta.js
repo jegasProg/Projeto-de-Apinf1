@@ -149,6 +149,23 @@ $("guardar").addEventListener("click", async () => {
     }
 });
 
+$("sugerir").addEventListener("click", async () => {
+    try {
+        await enviar("POST", "/api/sugestoes",
+            { turma, planta: plantaNoEcra, comentario: $("comentario").value });
+        $("comentario").value = "";
+        $("feedback").textContent = "Sugestão enviada. Fica à espera que o diretor de turma a aceite.";
+    } catch (erro) {
+        $("feedback").textContent = erro.message;
+    }
+});
+
+// Só o diretor de turma vê o botão "Guardar planta"
+$("guardar").hidden = true;
+api("/api/direcoes").then((d) => {
+    $("guardar").hidden = !d.minhas.includes(turma);
+}).catch((e) => erroForm(e.message));
+
 // Ao abrir a turma, mostra a última planta guardada
 api("/api/plantas").then((plantas) => {
     const guardada = plantas.find((p) => p.turma === turma);
@@ -159,14 +176,55 @@ api("/api/plantas").then((plantas) => {
     }
 }).catch((e) => erroForm(e.message));
 
+// ------------------------------------------------- trocar alunos de lugar
+let origem = null;   // lugar que está a ser movido: [fila, coluna]
+
+function trocar(de, para) {
+    origem = null;
+    const [f1, c1] = de, [f2, c2] = para;
+    if (f1 === f2 && c1 === c2) return desenharSemAlterar();
+    const planta = plantaNoEcra.map((fila) => fila.slice());
+    [planta[f1][c1], planta[f2][c2]] = [planta[f2][c2], planta[f1][c1]];
+    desenharPlanta(planta);   // volta a ativar o botão "Guardar planta"
+}
+
+function desenharSemAlterar() {
+    document.querySelectorAll("#room .selected").forEach((e) => e.classList.remove("selected"));
+}
+
+function ligarLugar(lugar, posicao, ocupado) {
+    lugar.draggable = ocupado;
+    lugar.addEventListener("dragstart", (e) => {
+        desenharSemAlterar();
+        origem = posicao;
+        e.dataTransfer.setData("text/plain", "lugar");   // necessário no Firefox
+    });
+    lugar.addEventListener("dragend", () => { origem = null; });
+    lugar.addEventListener("dragover", (e) => { if (origem) e.preventDefault(); });
+    lugar.addEventListener("drop", (e) => {
+        e.preventDefault();
+        if (origem) trocar(origem, posicao);
+    });
+
+    // Alternativa sem arrastar (telemóvel/tablet): tocar num aluno e depois no destino
+    lugar.addEventListener("click", () => {
+        if (origem) return trocar(origem, posicao);
+        if (ocupado) {
+            origem = posicao;
+            lugar.classList.add("selected");
+        }
+    });
+}
+
 function desenharPlanta(planta) {
+    origem = null;
     plantaNoEcra = planta;
     marcarGuardada(false);
     const sala = $("room");
     sala.innerHTML = "";
 
-    planta.forEach((fila) => {
-        fila.forEach((aluno) => {
+    planta.forEach((fila, f) => {
+        fila.forEach((aluno, c) => {
             const lugar = document.createElement("div");
             lugar.className = "seat";
 
@@ -180,6 +238,7 @@ function desenharPlanta(planta) {
                 extra.textContent = simbolos(aluno);
                 lugar.append(nome, extra);
             }
+            ligarLugar(lugar, [f, c], Boolean(aluno));
             sala.appendChild(lugar);
         });
     });
